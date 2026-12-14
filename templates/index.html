@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <h1 id="hero-title">Find your next<br><em>good read.</em></h1>
+        <p>Explore a small collection of classics, from far-off worlds to mysteries that keep you guessing.</p>
+        <a class="button hero-button" href="#catalog">Browse the collection <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-photo" aria-hidden="true"></div>
+</section>
+
+<section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-header">
+        <h2 id="catalog-title">The collection</h2>
+        <span class="result-count">{{ books|length }} {{ 'book' if books|length == 1 else 'books' }}</span>
+    </div>
+
+    <form class="search-form" action="{{ url_for('home', _anchor='catalog') }}" method="get" role="search" aria-label="Search the collection">
+        <label class="search-field">
+            <span class="visually-hidden">Search by title or author</span>
+            <span class="search-icon" aria-hidden="true"></span>
+            <input type="search" name="q" value="{{ query }}" placeholder="Search by title or author…">
+        </label>
+        <label class="genre-field">
+            <span class="visually-hidden">Filter by genre</span>
+            <select name="genre">
+                <option value="">All genres</option>
+                {% for option in genres %}
+                <option value="{{ option }}" {% if option == genre %}selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="button search-button" type="submit">Search</button>
+    </form>
+    {% if query or genre %}
+    <p class="filter-summary">
+        Showing results{% if query %} for “{{ query }}”{% endif %}{% if genre %} in {{ genre }}{% endif %}.
+        <a href="{{ url_for('home', _anchor='catalog') }}">Clear filters</a>
+    </p>
+    {% endif %}
+
+    {% if books %}
+    <div class="book-grid">
+        {% for book in books %}
+        <article class="book-card">
+            <a class="card-link" href="{{ url_for('book_detail', slug=book.slug) }}" aria-labelledby="title-{{ book.slug }}">
+                <div class="cover-stage {{ book.cover }}">
+                    {% include "_cover.html" %}
+                </div>
+                <div class="card-info">
+                    <span class="genre">{{ book.genre }}</span>
+                    <h3 id="title-{{ book.slug }}">{{ book.title }}</h3>
+                    <p>{{ book.author }}</p>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                </div>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No books found</h3>
+        <p>Try another title, author, or genre.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | Bookleaf{% endblock %}
+
+{% block content %}
+<div class="detail-page">
+    <a class="back-link" href="{{ url_for('home', _anchor='catalog') }}"><span aria-hidden="true">←</span> Back to the collection</a>
+    <article class="detail-grid">
+        <div class="cover-stage {{ book.cover }}">
+            {% include "_cover.html" %}
+        </div>
+        <div class="detail-copy">
+            <span class="genre">{{ book.genre }}</span>
+            <h1>{{ book.title }}</h1>
+            <p class="detail-author">{{ book.author }} <span aria-hidden="true">·</span> {{ book.year }}</p>
+            <h2>About the book</h2>
+            <p class="book-summary">{{ book.summary }}</p>
+            <div class="book-actions" role="group" aria-label="Read, review, and buy">
+                <a class="button search-button" href="{{ book.read_url }}">{{ book.read_label }} <span aria-hidden="true">↗</span></a>
+                <a class="button secondary-button" href="{{ book.reviews_url }}">Reader reviews <span aria-hidden="true">↗</span></a>
+                <a class="button secondary-button" href="{{ book.buy_url }}">Buy book <span aria-hidden="true">↗</span></a>
+            </div>
+            <a class="related-link" href="{{ url_for('home', genre=book.genre, _anchor='catalog') }}">More {{ book.genre|lower }} books <span aria-hidden="true">↗</span></a>
+        </div>
+    </article>
+</div>
+{% endblock %}

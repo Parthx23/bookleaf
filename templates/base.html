@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bookleaf | Book Discovery{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true">❧</span> Bookleaf<span class="brand-dot">.</span></a>
+            <nav aria-label="Main navigation">
+                <a class="nav-link" href="{{ url_for('home', _anchor='catalog') }}">Explore books <span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+    <main id="main" class="wrap">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true">❧</span> Bookleaf<span class="brand-dot">.</span></a>
+            <span>A book discovery project built with Python.</span>
+        </div>
+    </footer>
+</body>
+</html>
