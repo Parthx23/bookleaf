@@ -2,7 +2,7 @@ from flask import Flask, abort, render_template, request
 
 from books import BOOKS
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 GENRES = sorted({book["genre"] for book in BOOKS})
 
 
